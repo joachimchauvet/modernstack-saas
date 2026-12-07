@@ -1,4 +1,4 @@
-import { PUBLIC_CONVEX_SITE_URL } from '$env/static/public';
+import { PUBLIC_CONVEX_SITE_URL } from '$app/env/public';
 import { createSvelteKitHandler } from '@mmailaender/convex-better-auth-svelte/sveltekit';
 
 // Explicit site URL: it can only be derived from `*.convex.cloud` URLs, so

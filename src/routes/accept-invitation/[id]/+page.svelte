@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-	import { goto, invalidateAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+	import { goto, refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { useAuth } from '@mmailaender/convex-better-auth-svelte/svelte';
 	import { toast } from 'svelte-sonner';
-	import { showErrorToast } from '$lib/toast.js';
-	import { authClient } from '$lib/auth-client.js';
-	import { siteConfig } from '$lib/config.js';
+	import { showErrorToast } from '#lib/toast.js';
+	import { authClient } from '#lib/auth-client.js';
+	import { siteConfig } from '#lib/config.js';
 
 	interface InvitationDetails {
 		id: string;
@@ -63,9 +63,9 @@
 			});
 			if (error) throw new Error(error.message);
 			await authClient.organization.setActive({ organizationId: invitation.organizationId });
-			await invalidateAll();
+			await refreshAll();
 			toast.success(`Welcome to ${invitation.organizationName}!`);
-			goto(resolve('/dashboard'));
+			goto(resolve('dashboard'));
 		} catch (error) {
 			showErrorToast(error, 'Failed to accept invitation');
 			isResponding = false;
@@ -106,13 +106,13 @@
 			</Card.Header>
 			<Card.Content class="flex flex-col gap-3">
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<Button href={`${resolve('/auth/sign-in')}?redirect=/accept-invitation/${invitationId}`}>
+				<Button href={`${resolve('auth/sign-in')}?redirect=/accept-invitation/${invitationId}`}>
 					Sign in
 				</Button>
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<Button
 					variant="outline"
-					href={`${resolve('/auth/sign-up')}?redirect=/accept-invitation/${invitationId}`}
+					href={`${resolve('auth/sign-up')}?redirect=/accept-invitation/${invitationId}`}
 				>
 					Create an account
 				</Button>
@@ -130,7 +130,7 @@
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<Button href={resolve('/dashboard')} variant="outline" class="w-full">
+				<Button href={resolve('dashboard')} variant="outline" class="w-full">
 					Go to dashboard
 				</Button>
 			</Card.Content>
@@ -142,7 +142,7 @@
 				<Card.Description>This invitation has already been {invitation.status}.</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<Button href={resolve('/dashboard')} variant="outline" class="w-full">
+				<Button href={resolve('dashboard')} variant="outline" class="w-full">
 					Go to dashboard
 				</Button>
 			</Card.Content>

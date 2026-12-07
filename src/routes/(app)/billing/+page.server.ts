@@ -1,5 +1,5 @@
 import { createConvexHttpClient } from '@mmailaender/convex-better-auth-svelte/sveltekit';
-import { api } from '$convex/_generated/api';
+import { api } from '#convex/_generated/api.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

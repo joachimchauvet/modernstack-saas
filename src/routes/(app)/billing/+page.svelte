@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { api } from '$convex/_generated/api.js';
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import * as Alert from '$lib/components/ui/alert/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
+	import { api } from '#convex/_generated/api.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import * as Alert from '#lib/components/ui/alert/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Check } from '@lucide/svelte';
 
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { useConvexClient, useQuery } from 'convex-svelte';
-	import { showErrorToast } from '$lib/toast.js';
-	import { canManageOrganization } from '$lib/organizations.js';
+	import { showErrorToast } from '#lib/toast.js';
+	import { canManageOrganization } from '#lib/organizations.js';
 	import type { Customer, ListPlansList } from 'autumn-js';
 	import type { PageData } from './$types';
-	import { siteConfig } from '$lib/config.js';
+	import { siteConfig } from '#lib/config.js';
 
 	const { data }: { data: PageData } = $props();
 
@@ -53,7 +53,7 @@
 				window.location.href = result.data.paymentUrl;
 			} else {
 				// Plan changes that need no payment input apply immediately
-				await invalidateAll();
+				await refreshAll();
 			}
 		} catch (error) {
 			showErrorToast(error, 'Failed to start checkout');

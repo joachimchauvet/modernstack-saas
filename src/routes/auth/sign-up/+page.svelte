@@ -1,13 +1,14 @@
 <script lang="ts">
-	import LoginForm from '$lib/components/login-form.svelte';
-	import WaitlistForm from '$lib/components/waitlist-form.svelte';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
+	import LoginForm from '#lib/components/login-form.svelte';
+	import WaitlistForm from '#lib/components/waitlist-form.svelte';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { useAuth } from '@mmailaender/convex-better-auth-svelte/svelte';
 	import { useQuery } from 'convex-svelte';
-	import { api } from '$convex/_generated/api.js';
-	import { normalizeRedirect } from '$lib/utils.js';
+	import { api } from '#convex/_generated/api.js';
+	import { normalizeRedirect } from '#lib/utils.js';
 
 	const auth = useAuth();
 
@@ -22,8 +23,7 @@
 
 	$effect(() => {
 		if (!auth.isLoading && auth.isAuthenticated) {
-			// eslint-disable-next-line svelte/no-navigation-without-resolve
-			goto(redirectTo);
+			goto(redirectTo).catch(() => goto(resolve('dashboard')));
 		}
 	});
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { TrendingDown, TrendingUp } from '@lucide/svelte';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
 </script>
 
 <div

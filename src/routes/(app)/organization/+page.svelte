@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { api } from '$convex/_generated/api.js';
+	import { api } from '#convex/_generated/api.js';
 	import { useQuery } from 'convex-svelte';
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import { canManageOrganization } from '$lib/organizations.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import { canManageOrganization } from '#lib/organizations.js';
 	import OrganizationGeneral from './organization-general.svelte';
 	import OrganizationMembers from './organization-members.svelte';
 	import OrganizationInvitations from './organization-invitations.svelte';
 	import OrganizationDanger from './organization-danger.svelte';
-	import { siteConfig } from '$lib/config.js';
+	import { siteConfig } from '#lib/config.js';
 
 	// Reactive: updates in real time when members or invitations change
 	const organizationResponse = useQuery(api.organizations.getActiveOrganization, {});

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { authClient } from '$lib/auth-client.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { authClient } from '#lib/auth-client.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { normalizeRedirect } from '$lib/utils.js';
+	import { normalizeRedirect } from '#lib/utils.js';
 	import { getContext } from 'svelte';
 
 	interface Props {
@@ -50,8 +50,7 @@
 					{ name, email, password },
 					{
 						onSuccess: () => {
-							// eslint-disable-next-line svelte/no-navigation-without-resolve
-							goto(validatedRedirectTo);
+							goto(validatedRedirectTo).catch(() => goto(resolve('dashboard')));
 						},
 						onError: (ctx) => {
 							error = ctx.error.message;
@@ -63,8 +62,7 @@
 					{ email, password },
 					{
 						onSuccess: () => {
-							// eslint-disable-next-line svelte/no-navigation-without-resolve
-							goto(validatedRedirectTo);
+							goto(validatedRedirectTo).catch(() => goto(resolve('dashboard')));
 						},
 						onError: (ctx) => {
 							error = ctx.error.message;
@@ -131,7 +129,7 @@
 						<Label for="password-{id}">Password</Label>
 						{#if !isSignUp}
 							<a
-								href={resolve('/auth/forgot-password')}
+								href={resolve('auth/forgot-password')}
 								class="ml-auto inline-block text-sm underline"
 							>
 								Forgot your password?
@@ -162,12 +160,12 @@
 			{isSignUp ? 'Already have an account?' : "Don't have an account?"}
 			{#if isSignUp}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={`${resolve('/auth/sign-in')}${redirectQuery}`} class="underline hover:text-primary"
+				<a href={`${resolve('auth/sign-in')}${redirectQuery}`} class="underline hover:text-primary"
 					>Sign In</a
 				>
 			{:else}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={`${resolve('/auth/sign-up')}${redirectQuery}`} class="underline hover:text-primary"
+				<a href={`${resolve('auth/sign-up')}${redirectQuery}`} class="underline hover:text-primary"
 					>Sign up</a
 				>
 			{/if}

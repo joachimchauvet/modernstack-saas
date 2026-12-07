@@ -1,9 +1,10 @@
 <script lang="ts">
-	import LoginForm from '$lib/components/login-form.svelte';
+	import LoginForm from '#lib/components/login-form.svelte';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { useAuth } from '@mmailaender/convex-better-auth-svelte/svelte';
-	import { normalizeRedirect } from '$lib/utils.js';
+	import { normalizeRedirect } from '#lib/utils.js';
 
 	const auth = useAuth();
 
@@ -13,8 +14,7 @@
 
 	$effect(() => {
 		if (!auth.isLoading && auth.isAuthenticated) {
-			// eslint-disable-next-line svelte/no-navigation-without-resolve
-			goto(redirectTo);
+			goto(redirectTo).catch(() => goto(resolve('dashboard')));
 		}
 	});
 </script>

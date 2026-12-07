@@ -1,3 +1,5 @@
+import adapter from '@sveltejs/adapter-cloudflare';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, loadEnv } from 'vite';
@@ -10,7 +12,15 @@ export default defineConfig(({ mode }) => {
 	const port = Number.parseInt(env.VITE_PORT ?? '', 10);
 
 	return {
-		plugins: [tailwindcss(), sveltekit()],
+		plugins: [
+			tailwindcss(),
+			sveltekit({
+				// Consult https://svelte.dev/docs/kit/integrations
+				// for more information about preprocessors
+				preprocess: vitePreprocess(),
+				adapter: adapter()
+			})
+		],
 		server: {
 			host: '127.0.0.1',
 			port: Number.isNaN(port) ? undefined : port,

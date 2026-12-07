@@ -1,12 +1,12 @@
 <script lang="ts">
-	import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { goto, invalidateAll } from '$app/navigation';
+	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { goto, refreshAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { toast } from 'svelte-sonner';
-	import { showErrorToast } from '$lib/toast.js';
-	import { authClient } from '$lib/auth-client.js';
+	import { showErrorToast } from '#lib/toast.js';
+	import { authClient } from '#lib/auth-client.js';
 	import type { ActiveOrganization } from './types';
 
 	interface Props {
@@ -52,8 +52,8 @@
 			}
 			confirmAction = null;
 			await activateFallbackOrganization();
-			await invalidateAll();
-			goto(resolve('/dashboard'));
+			await refreshAll();
+			goto(resolve('dashboard'));
 		} catch (error) {
 			showErrorToast(error, `Failed to ${action} organization`);
 		} finally {

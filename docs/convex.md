@@ -361,14 +361,14 @@ This project uses the official `convex-svelte` package together with `@mmailaend
 ```typescript
 // src/routes/+layout.svelte - Convex client + Better Auth setup
 import { createSvelteAuthClient } from '@mmailaender/convex-better-auth-svelte/svelte';
-import { authClient } from '$lib/auth-client';
+import { authClient } from '#lib/auth-client.ts';
 
 // Calls setupConvex() internally and keeps the Convex client authenticated.
 createSvelteAuthClient({ authClient });
 
 // Component with reactive queries
 import { useQuery, useConvexClient } from 'convex-svelte';
-import { api } from '$convex/_generated/api';
+import { api } from '#convex/_generated/api.js';
 
 let userId = $state<Id<'users'> | null>(null);
 const client = useConvexClient();

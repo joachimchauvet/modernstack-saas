@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — SvelteKit 3
+
+Migrated to SvelteKit 3 with `sv migrate sveltekit-3`: config moved from
+`svelte.config.js` into the `sveltekit()` plugin in `vite.config.ts`, `$lib` →
+`#lib` and `$convex` → `#convex` subpath imports (explicit extensions),
+`$app/env/public` with static vars declared in `src/env.ts`, and `refreshAll`
+instead of `invalidateAll`. `adapter-cloudflare` is pinned to exactly `8.0.2`:
+9.x drops Cloudflare Pages, and 8.0.3/8.0.4 load a second copy of
+`@sveltejs/kit` in `vite dev` (sveltejs/kit#17924), turning `error()`/`fail()`
+into 500s. TypeScript 6 is the baseline; TypeScript 7 is installed as
+`@typescript/native` for `pnpm check:fast` (`svelte-check --tsgo`, about 2x
+faster), while CI keeps the TS 6 check.
+
 ## 2026-12-07 — Better Auth 1.7 / Convex 1.51 upgrade
 
 Bumped `better-auth` to `~1.7.30` (the 1.6.17 pin is gone),

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import * as Accordion from '$lib/components/ui/accordion/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Accordion from '#lib/components/ui/accordion/index.js';
 	import {
 		Rocket,
 		Shield,
@@ -19,13 +19,13 @@
 		Mail,
 		PiggyBank
 	} from '@lucide/svelte';
-	import GithubIcon from '$lib/components/github-icon.svelte';
-	import { siteConfig } from '$lib/config.js';
+	import GithubIcon from '#lib/components/github-icon.svelte';
+	import { siteConfig } from '#lib/config.js';
 
 	const to = {
-		signUp: resolve('/auth/sign-up'),
-		signIn: resolve('/auth/sign-in'),
-		dashboard: resolve('/dashboard')
+		signUp: resolve('auth/sign-up'),
+		signIn: resolve('auth/sign-in'),
+		dashboard: resolve('dashboard')
 	};
 </script>
 

@@ -2,10 +2,11 @@
 
 ## Core Technologies
 
-- Frontend: SvelteKit ^2.30 with Svelte 5.
+- Frontend: SvelteKit 3 with Svelte 5 (config in `vite.config.ts`; import shared code via `#lib/...` with explicit file extensions).
 - Backend: Convex (database, serverless functions, real-time).
 - Styling: Tailwind CSS v4 with shadcn-svelte components.
 - Package Manager: pnpm.
+- TypeScript 6 (`pnpm check`); TypeScript 7 is installed as `@typescript/native` for the faster `pnpm check:fast` (`svelte-check --tsgo`).
 
 ## Key Conventions
 

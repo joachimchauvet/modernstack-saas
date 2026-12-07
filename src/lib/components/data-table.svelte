@@ -90,20 +90,20 @@
 	import type { Schema } from './schemas.js';
 	import type { Attachment } from 'svelte/attachments';
 	import { RestrictToVerticalAxis } from '@dnd-kit/abstract/modifiers';
-	import { createSvelteTable } from '$lib/components/ui/data-table/data-table.svelte.js';
-	import * as Tabs from '$lib/components/ui/tabs/index.js';
-	import * as Table from '$lib/components/ui/table/index.js';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Select from '$lib/components/ui/select/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
+	import { createSvelteTable } from '#lib/components/ui/data-table/data-table.svelte.js';
+	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import * as Table from '#lib/components/ui/table/index.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
 	import {
 		FlexRender,
 		renderComponent,
 		renderSnippet
-	} from '$lib/components/ui/data-table/index.js';
+	} from '#lib/components/ui/data-table/index.js';
 	import {
 		Columns3,
 		GripVertical,
@@ -470,16 +470,21 @@
 	</Badge>
 {/snippet}
 
+<!-- Top-level rather than nested in DataTableActions: svelte-check (TS 6) can't
+     resolve module-script references to snippets that contain nested snippets. -->
+{#snippet DataTableActionsTrigger({ props }: { props: Record<string, unknown> })}
+	<Button variant="ghost" size="icon" {...props}>
+		<EllipsisVertical />
+		<span class="sr-only">Open menu</span>
+	</Button>
+{/snippet}
+
 {#snippet DataTableActions()}
 	<DropdownMenu.Root>
-		<DropdownMenu.Trigger class="flex size-8 text-muted-foreground data-[state=open]:bg-muted">
-			{#snippet child({ props })}
-				<Button variant="ghost" size="icon" {...props}>
-					<EllipsisVertical />
-					<span class="sr-only">Open menu</span>
-				</Button>
-			{/snippet}
-		</DropdownMenu.Trigger>
+		<DropdownMenu.Trigger
+			class="flex size-8 text-muted-foreground data-[state=open]:bg-muted"
+			child={DataTableActionsTrigger}
+		/>
 		<DropdownMenu.Content align="end" class="w-32">
 			<DropdownMenu.Item>Edit</DropdownMenu.Item>
 			<DropdownMenu.Item>Make a copy</DropdownMenu.Item>

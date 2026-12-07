@@ -1,14 +1,14 @@
 <script lang="ts">
-	import * as Avatar from '$lib/components/ui/avatar/index.js';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import { useSidebar } from '$lib/components/ui/sidebar/index.js';
+	import * as Avatar from '#lib/components/ui/avatar/index.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import { useSidebar } from '#lib/components/ui/sidebar/index.js';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
 	import PlusIcon from '@lucide/svelte/icons/plus';
-	import { invalidateAll } from '$app/navigation';
-	import { showErrorToast } from '$lib/toast.js';
-	import { authClient } from '$lib/auth-client.js';
+	import { refreshAll } from '$app/navigation';
+	import { showErrorToast } from '#lib/toast.js';
+	import { authClient } from '#lib/auth-client.js';
 	import CreateOrganizationDialog from './create-organization-dialog.svelte';
 
 	const sidebar = useSidebar();
@@ -25,7 +25,7 @@
 			const { error } = await authClient.organization.setActive({ organizationId });
 			if (error) throw new Error(error.message);
 			// Refresh server-loaded data (e.g. billing) for the new organization
-			await invalidateAll();
+			await refreshAll();
 		} catch (error) {
 			showErrorToast(error, 'Failed to switch organization');
 		} finally {
