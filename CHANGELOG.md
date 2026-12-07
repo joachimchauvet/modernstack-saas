@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — Better Auth 1.7 / Convex 1.51 upgrade
+
+Bumped `better-auth` to `~1.7.30` (the 1.6.17 pin is gone),
+`@convex-dev/better-auth` 0.13, `@mmailaender/convex-better-auth-svelte` 0.10,
+`convex-svelte` 0.15, `convex` 1.51 and `@convex-dev/rate-limiter` 0.4. The
+adapter no longer reads env vars, so `src/hooks.ts` now calls
+`initConvex(PUBLIC_CONVEX_URL)` and the auth route passes `convexSiteUrl`. The
+component schema was regenerated with the new `auth` CLI (additive only).
+
 ## 2026-07-13 — Inset sidebar layout
 
 The app shell now uses the sidebar's `inset` variant (as in shadcn's dashboard-01 block): the main content renders as a rounded, elevated card on the sidebar background.

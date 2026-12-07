@@ -3,9 +3,10 @@
  * To regenerate the schema, from your project root:
  *
  *   cd src/convex/betterAuth
- *   npx @better-auth/cli generate --output generatedSchema.ts -y
+ *   pnpm dlx auth@1.7 generate --output generatedSchema.ts -y
  *
- * To customize the schema, add indexes in schema.ts. See
+ * To customize the schema, generate to an alternate file and import
+ * the table definitions to your schema file. See
  * https://labs.convex.dev/better-auth/features/local-install#adding-custom-indexes.
  */
 
@@ -60,6 +61,7 @@ export const tables = {
 	})
 		.index('accountId', ['accountId'])
 		.index('accountId_providerId', ['accountId', 'providerId'])
+		.index('accountId_providerId_userId', ['accountId', 'providerId', 'userId'])
 		.index('providerId_userId', ['providerId', 'userId'])
 		.index('userId', ['userId']),
 	verification: defineTable({
@@ -75,7 +77,9 @@ export const tables = {
 		publicKey: v.string(),
 		privateKey: v.string(),
 		createdAt: v.number(),
-		expiresAt: v.optional(v.union(v.null(), v.number()))
+		expiresAt: v.optional(v.union(v.null(), v.number())),
+		alg: v.optional(v.union(v.null(), v.string())),
+		crv: v.optional(v.union(v.null(), v.string()))
 	}),
 	organization: defineTable({
 		name: v.string(),

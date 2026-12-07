@@ -10,7 +10,7 @@ import { getAutumn, isCustomerNotFound } from './autumn';
 import authSchema from './betterAuth/schema';
 import authConfig from './auth.config';
 import { actionEmailHtml, escapeHtml, sendEmail } from './email';
-import { countOwnedOrganizations, findOne, updateMany } from './authAdapter';
+import { countOwnedOrganizations, findOne } from './authAdapter';
 import { siteConfig } from '../lib/config';
 import {
 	assignableOrganizationRoles,
@@ -311,17 +311,6 @@ export const createOptions = (ctx: GenericCtx<DataModel>) =>
 						// billing/data scope. Ownership can't be transferred, so the
 						// set of organizations a user owns only changes here.
 						if ((await countOwnedOrganizations(ctx, user.id)) <= 1) {
-							// Better Auth clears the session's activeOrganizationId
-							// before this hook runs — restore it so a rejected
-							// deletion doesn't leave the session without an active org.
-							await updateMany(ctx, {
-								model: 'session',
-								where: [
-									{ field: 'userId', value: user.id },
-									{ field: 'activeOrganizationId', value: null }
-								],
-								update: { activeOrganizationId: organization.id }
-							});
 							throw new APIError('BAD_REQUEST', {
 								message: "You can't delete the only organization you own"
 							});

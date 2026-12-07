@@ -49,14 +49,14 @@ Re-run the generator whenever you change the Better Auth plugins/config in `src/
 ```sh
 # from the project root
 cd src/convex/betterAuth
-npx @better-auth/cli generate --output generatedSchema.ts -y
+pnpm dlx auth@1.7 generate --output generatedSchema.ts -y
 cd -
 pnpm exec prettier --write src/convex/betterAuth/generatedSchema.ts src/convex/betterAuth/schema.ts
 ```
 
 Notes:
 
-- Use `npx @better-auth/cli generate` — **not** `npx auth generate`. The `auth` binary is not installed in this project, so `npx auth` would resolve to an unrelated package. (Some generated headers suggest `npx auth`; ignore that here.)
+- The schema generator is the `auth` package from the Better Auth repo (it replaced the deprecated `@better-auth/cli` in better-auth 1.7). Pin it to the installed `better-auth` minor (`auth@1.7`); it needs Node 22.12+. The generator writes an absolute path into the file header — restore the relative command shown above before committing.
 - The CLI introspects the **installed** Better Auth instance (via `betterAuth/auth.ts`), so it emits fields matching your current `better-auth` version and plugins even if the CLI's own version differs.
 - The generator does not match our Prettier style, hence the `prettier --write` step.
 - Keep custom indexes in `schema.ts`, not `generatedSchema.ts`, so they survive future schema generation.
