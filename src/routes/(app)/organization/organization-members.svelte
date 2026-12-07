@@ -1,16 +1,16 @@
 <script lang="ts">
-	import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-	import * as Avatar from '$lib/components/ui/avatar/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import * as Select from '$lib/components/ui/select/index.js';
-	import * as Table from '$lib/components/ui/table/index.js';
+	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+	import * as Avatar from '#lib/components/ui/avatar/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import * as Table from '#lib/components/ui/table/index.js';
 	import Trash2Icon from '@lucide/svelte/icons/trash-2';
 	import { toast } from 'svelte-sonner';
-	import { showErrorToast } from '$lib/toast.js';
-	import { authClient } from '$lib/auth-client.js';
-	import { assignableOrganizationRoles, type OrganizationRole } from '$lib/organizations.js';
+	import { showErrorToast } from '#lib/toast.js';
+	import { authClient } from '#lib/auth-client.js';
+	import { assignableOrganizationRoles, type OrganizationRole } from '#lib/organizations.js';
 	import type { ActiveOrganization, OrganizationMember } from './types';
 
 	interface Props {

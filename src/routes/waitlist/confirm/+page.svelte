@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { api } from '$convex/_generated/api.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { api } from '#convex/_generated/api.js';
 	import { useConvexClient } from 'convex-svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { siteConfig } from '$lib/config.js';
+	import { siteConfig } from '#lib/config.js';
 
 	const client = useConvexClient();
 	const token = page.url.searchParams.get('token') ?? '';
@@ -57,7 +57,7 @@
 					This confirmation link is invalid or no longer active. You can join the waitlist again
 					from the sign-up page.
 				</p>
-				<Button href={resolve('/auth/sign-up')} variant="outline" class="w-full">
+				<Button href={resolve('auth/sign-up')} variant="outline" class="w-full">
 					Back to sign-up
 				</Button>
 			{:else}

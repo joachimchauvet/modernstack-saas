@@ -2,7 +2,7 @@
 	import type { Component } from 'svelte';
 	import type { IconProps } from '@lucide/svelte';
 
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import { resolve as _resolve } from '$app/paths';
 
 	let { items }: { items: { name: string; url: string; icon: Component<IconProps> }[] } = $props();

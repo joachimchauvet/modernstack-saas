@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
-import { api } from '$convex/_generated/api.js';
+import { api } from '#convex/_generated/api.js';
 import { createConvexHttpClient } from '@mmailaender/convex-better-auth-svelte/sveltekit';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

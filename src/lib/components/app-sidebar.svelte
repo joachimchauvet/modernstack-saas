@@ -19,14 +19,14 @@
 	import NavSecondary from './nav-secondary.svelte';
 	import NavUser from './nav-user.svelte';
 	import OrgSwitcher from './org-switcher.svelte';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import type { ComponentProps } from 'svelte';
 	import { resolve } from '$app/paths';
 
-	import { api } from '$convex/_generated/api.js';
+	import { api } from '#convex/_generated/api.js';
 	import { useQuery } from 'convex-svelte';
-	import { siteConfig } from '$lib/config.js';
-	import { canManageOrganization } from '$lib/organizations.js';
+	import { siteConfig } from '#lib/config.js';
+	import { canManageOrganization } from '#lib/organizations.js';
 
 	// Get current user from Convex
 	const currentUserResponse = useQuery(api.auth.getCurrentUser, {});

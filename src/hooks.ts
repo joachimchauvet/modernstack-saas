@@ -1,4 +1,4 @@
-import { PUBLIC_CONVEX_URL } from '$env/static/public';
+import { PUBLIC_CONVEX_URL } from '$app/env/public';
 import { initConvex } from 'convex-svelte/sveltekit';
 
 // Register the Convex deployment URL on both server and client. The auth

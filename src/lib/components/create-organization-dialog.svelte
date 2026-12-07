@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { invalidateAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { refreshAll } from '$app/navigation';
 	import { Debounced } from 'runed';
 	import { toast } from 'svelte-sonner';
-	import { showErrorToast } from '$lib/toast.js';
-	import { authClient } from '$lib/auth-client.js';
-	import { slugifyOrganizationName } from '$lib/organizations.js';
+	import { showErrorToast } from '#lib/toast.js';
+	import { authClient } from '#lib/auth-client.js';
+	import { slugifyOrganizationName } from '#lib/organizations.js';
 
 	interface Props {
 		open?: boolean;
@@ -64,7 +64,7 @@
 			if (error) throw new Error(error.message);
 			if (!data) throw new Error('Organization creation returned no data');
 			await authClient.organization.setActive({ organizationId: data.id });
-			await invalidateAll();
+			await refreshAll();
 			toast.success('Organization created');
 			open = false;
 			reset();

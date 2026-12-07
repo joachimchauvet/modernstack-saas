@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth-client.js';
+	import { authClient } from '#lib/auth-client.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import AppSidebar from '$lib/components/app-sidebar.svelte';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import AppSidebar from '#lib/components/app-sidebar.svelte';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
 	interface Props {
 		children: Snippet;
@@ -21,7 +21,7 @@
 		const { data: session } = await authClient.getSession();
 		if (!session) {
 			// Redirect to sign-in if not authenticated
-			goto(resolve('/auth/sign-in'));
+			goto(resolve('auth/sign-in'));
 		} else {
 			isAuthenticated = true;
 			isLoading = false;

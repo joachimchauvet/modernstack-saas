@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import { resolve } from '$app/paths';
 	const resolveLink = (url: string) => (resolve as unknown as (u: string) => string)(url);
-	import type { WithoutChildren } from '$lib/utils.js';
+	import type { WithoutChildren } from '#lib/utils.js';
 	import type { ComponentProps, Component } from 'svelte';
 	import type { IconProps } from '@lucide/svelte';
 

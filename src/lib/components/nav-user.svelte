@@ -7,11 +7,11 @@
 		CircleUser,
 		VenetianMask
 	} from '@lucide/svelte';
-	import * as Avatar from '$lib/components/ui/avatar/index.js';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import { authClient } from '$lib/auth-client.js';
-	import { showErrorToast } from '$lib/toast.js';
+	import * as Avatar from '#lib/components/ui/avatar/index.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import { authClient } from '#lib/auth-client.js';
+	import { showErrorToast } from '#lib/toast.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
@@ -49,7 +49,7 @@
 	async function handleSignOut() {
 		try {
 			await authClient.signOut();
-			goto(resolve('/auth/sign-in'));
+			goto(resolve('auth/sign-in'));
 		} catch (e) {
 			console.error('Failed to sign out', e);
 		}
@@ -102,11 +102,11 @@
 				</DropdownMenu.Label>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Group>
-					<DropdownMenu.Item onSelect={() => goto(resolve('/settings'))}>
+					<DropdownMenu.Item onSelect={() => goto(resolve('settings'))}>
 						<CircleUser />
 						Account
 					</DropdownMenu.Item>
-					<DropdownMenu.Item onSelect={() => goto(resolve('/billing'))}>
+					<DropdownMenu.Item onSelect={() => goto(resolve('billing'))}>
 						<CreditCard />
 						Billing
 					</DropdownMenu.Item>

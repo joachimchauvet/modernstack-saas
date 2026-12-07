@@ -230,7 +230,7 @@ pnpm preview
 
 ## Deployment
 
-This starter uses [adapter-cloudflare](https://kit.svelte.dev/docs/adapter-cloudflare) by default, but you can swap it for any SvelteKit adapter:
+This starter uses [adapter-cloudflare](https://kit.svelte.dev/docs/adapter-cloudflare) by default, but you can swap it for any SvelteKit adapter (set in the `sveltekit()` plugin options in `vite.config.ts`):
 
 - [Vercel](https://kit.svelte.dev/docs/adapter-vercel)
 - [Netlify](https://kit.svelte.dev/docs/adapter-netlify)
@@ -263,7 +263,7 @@ npx convex env set AUTUMN_SECRET_KEY your_autumn_secret_key
 
 3. Set SvelteKit environment variables for build:
 
-These variables use SvelteKit's `$env/static/*` imports, which means they're baked into the bundle at build time. Set them where your build runs, not in your hosting platform's runtime environment variables.
+The public variables are declared as static in `src/env.ts` and imported from `$app/env/public`, which means they're baked into the bundle at build time. Set them where your build runs, not in your hosting platform's runtime environment variables.
 
 - `PUBLIC_CONVEX_URL` - Your Convex deployment URL
 - `PUBLIC_CONVEX_SITE_URL` - Your Convex site URL

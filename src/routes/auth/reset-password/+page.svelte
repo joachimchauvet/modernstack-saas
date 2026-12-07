@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { authClient } from '$lib/auth-client.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { authClient } from '#lib/auth-client.js';
 	import { resolve } from '$app/paths';
 
 	let password = $state('');
@@ -71,7 +71,7 @@
 				{#if message}
 					<div class="rounded-md bg-green-50 p-3 text-sm text-green-800">
 						Your password has been reset. You can now
-						<a href={resolve('/auth/sign-in')} class="underline">sign in</a>.
+						<a href={resolve('auth/sign-in')} class="underline">sign in</a>.
 					</div>
 				{/if}
 				<div class="grid gap-2">

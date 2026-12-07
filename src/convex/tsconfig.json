@@ -11,6 +11,8 @@
 		"jsx": "react-jsx",
 		"skipLibCheck": true,
 		"allowSyntheticDefaultImports": true,
+		/* TypeScript 6 no longer includes @types/* by default; Convex code reads process.env */
+		"types": ["node"],
 
 		/* These compiler options are required by Convex */
 		"target": "ESNext",
