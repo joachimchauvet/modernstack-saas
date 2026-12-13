@@ -1,12 +1,16 @@
 /**
- * Shared transactional email helpers (Resend).
+ * Shared transactional email helpers (Resend by default, or Sequenzy).
  *
  * Required environment variables (set in the Convex dashboard):
- * - RESEND_API_KEY: Resend API key.
+ * - EMAIL_PROVIDER (optional): `resend` (default) or `sequenzy`.
+ * - RESEND_API_KEY: Resend API key (when using Resend).
+ * - SEQUENZY_API_KEY: Sequenzy API key (when using Sequenzy).
+ * - SEQUENZY_API_URL (optional): Override Sequenzy transactional endpoint.
  * - EMAIL_FROM: Sender, e.g. `My App <no-reply@yourdomain.com>`.
  *   Falls back to RESET_EMAIL_FROM for backwards compatibility.
  * - EMAIL_REPLY_TO (optional): Reply-to address.
  */
+import { sendViaSequenzy } from './sequenzy';
 
 interface SendEmailArgs {
 	to: string;
@@ -14,20 +18,49 @@ interface SendEmailArgs {
 	html: string;
 }
 
+function shouldUseSequenzy(): boolean {
+	const provider = process.env.EMAIL_PROVIDER?.toLowerCase();
+	if (provider === 'sequenzy') return true;
+	if (provider === 'resend') return false;
+	return Boolean(process.env.SEQUENZY_API_KEY && !process.env.RESEND_API_KEY);
+}
+
 /**
- * Send an email via Resend. Throws on failure so callers (password reset,
- * email change, invitations) surface delivery problems instead of silently
- * reporting success.
+ * Send an email via Resend (default) or Sequenzy. Throws on failure so callers
+ * (password reset, email change, invitations) surface delivery problems instead
+ * of silently reporting success.
  */
 export async function sendEmail({ to, subject, html }: SendEmailArgs): Promise<void> {
-	const resendApiKey = process.env.RESEND_API_KEY;
 	const from = process.env.EMAIL_FROM || process.env.RESET_EMAIL_FROM;
 	const replyTo = process.env.EMAIL_REPLY_TO || process.env.RESET_EMAIL_REPLY_TO;
-	if (!resendApiKey) {
-		throw new Error(`RESEND_API_KEY not set. Unable to send "${subject}" email.`);
-	}
 	if (!from) {
 		throw new Error(`EMAIL_FROM or RESET_EMAIL_FROM not set. Unable to send "${subject}" email.`);
+	}
+
+	if (shouldUseSequenzy()) {
+		const sequenzyApiKey = process.env.SEQUENZY_API_KEY;
+		if (!sequenzyApiKey) {
+			throw new Error(`SEQUENZY_API_KEY not set. Unable to send "${subject}" email.`);
+		}
+		await sendViaSequenzy(
+			{
+				from,
+				to,
+				subject,
+				html,
+				...(replyTo ? { replyTo } : {})
+			},
+			{
+				apiKey: sequenzyApiKey,
+				apiUrl: process.env.SEQUENZY_API_URL
+			}
+		);
+		return;
+	}
+
+	const resendApiKey = process.env.RESEND_API_KEY;
+	if (!resendApiKey) {
+		throw new Error(`RESEND_API_KEY not set. Unable to send "${subject}" email.`);
 	}
 	const res = await fetch('https://api.resend.com/emails', {
 		method: 'POST',
